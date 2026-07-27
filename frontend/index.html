@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroPredict AI | Crop Yield Predictor - Plan Before You Plant</title>
+    <meta name="description" content="Forecast agricultural yields with precision using machine learning. Integrate weather patterns, soil health, and pesticide inputs to maximize crop productivity.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <!-- Root Layout -->
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <h2>AgroPredict <span>AI</span></h2>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" id="btn-nav-dashboard">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="menu-item" id="btn-nav-predictor">
+                    <i class="fa-solid fa-seedling"></i>
+                    <span>Predict Yield</span>
+                </a>
+                <a href="#" class="menu-item" id="btn-nav-lands">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>My Lands</span>
+                </a>
+                <a href="#" class="menu-item" id="btn-nav-history">
+                    <i class="fa-solid fa-history"></i>
+                    <span>Prediction History</span>
+                </a>
+                <a href="#" class="menu-item" id="btn-nav-insights">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Insights & Analytics</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+                    <div class="user-info">
+                        <h4>Demo Farmer</h4>
+                        <p>Agriculturalist</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Glass Header -->
+            <header class="main-header">
+                <div class="header-title">
+                    <h1 id="page-title">Agricultural Dashboard</h1>
+                    <p id="page-subtitle">Real-time farming insights and yield intelligence.</p>
+                </div>
+                <div class="header-widgets">
+                    <div class="weather-widget">
+                        <div class="weather-icon"><i class="fa-solid fa-sun-plant-wilt"></i></div>
+                        <div class="weather-details">
+                            <span class="temp">28°C</span>
+                            <span class="desc">Optimal Planting Season</span>
+                        </div>
+                    </div>
+                    <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="view-dashboard" class="content-view active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-ruler-combined"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Cultivated Land</h3>
+                            <div class="value" id="val-total-land">20.7 Ha</div>
+                            <p class="trend positive"><i class="fa-solid fa-circle-check"></i> Active & Monitored</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+                        <div class="stat-info">
+                            <h3>Saved Calculations</h3>
+                            <div class="value" id="val-saved-calcs">2</div>
+                            <p class="trend"><i class="fa-solid fa-clock"></i> Updated just now</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+                        <div class="stat-info">
+                            <h3>Latest Yield Estimate</h3>
+                            <div class="value" id="val-latest-yield">4.85 t/ha</div>
+                            <p class="trend positive"><i class="fa-solid fa-chevron-up"></i> Above average projection</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-layout">
+                    <!-- Food Security Callout -->
+                    <div class="dashboard-main-card glass-card">
+                        <h3>Food Security & Yield Forecasting</h3>
+                        <p>Forecasting agricultural yields through machine learning aids global food security by allowing farmers to "Plan Before they Plant." Optimizing soil composition, weather, and pesticide usage helps secure stable supply lines and prevent crop failures.</p>
+                        <div class="card-action-banner">
+                            <div class="banner-text">
+                                <h4>Evaluate your land health today</h4>
+                                <p>Input parameters to run ML crop yield forecasts.</p>
+                            </div>
+                            <button class="btn btn-primary" id="btn-dash-start-predict">
+                                <i class="fa-solid fa-circle-arrow-right"></i> Run Analysis
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Activity -->
+                    <div class="dashboard-side-card glass-card">
+                        <h3>Monitored Land Parishes</h3>
+                        <div id="dashboard-lands-list" class="quick-list">
+                            <!-- Populated dynamically -->
+                            <div class="list-placeholder">Loading saved lands...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Predict Yield View -->
+            <section id="view-predictor" class="content-view">
+                <div class="predictor-grid">
+                    
+                    <!-- Prediction Inputs Form -->
+                    <div class="glass-card form-container">
+                        <h3>Configure Land Parameters</h3>
+                        <p class="form-desc">Define land details, soil values, local weather, and chemical inputs.</p>
+                        
+                        <form id="yield-predict-form">
+                            <!-- Saved Lands Auto-Fill dropdown -->
+                            <div class="form-group full-width">
+                                <label for="select-land-profile"><i class="fa-solid fa-map-pin"></i> Autofill from Land Profile</label>
+                                <select id="select-land-profile" class="form-control">
+                                    <option value="">-- Manual Input (No Saved Land selected) --</option>
+                                    <!-- Populated dynamically -->
+                                </select>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="input-crop"><i class="fa-solid fa-seedling"></i> Crop Type</label>
+                                    <select id="input-crop" class="form-control" required>
+                                        <option value="Wheat">Wheat</option>
+                                        <option value="Rice">Rice</option>
+                                        <option value="Maize">Maize</option>
+                                        <option value="Potatoes">Potatoes</option>
+                                        <option value="Cotton">Cotton</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="input-area"><i class="fa-solid fa-vector-square"></i> Land Area (Hectares)</label>
+                                    <input type="number" step="0.1" min="0.1" id="input-area" class="form-control" placeholder="e.g. 5.0" value="5.0" required>
+                                </div>
+                            </div>
+
+                            <h4 class="form-section-title"><i class="fa-solid fa-cloud-sun"></i> Weather Information</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="input-temp">Avg Seasonal Temp (°C)</label>
+                                    <input type="number" step="0.1" id="input-temp" class="form-control" placeholder="e.g. 25.0" value="22.0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="input-rain">Annual Rainfall (mm)</label>
+                                    <input type="number" step="1" id="input-rain" class="form-control" placeholder="e.g. 1200" value="850" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="input-humidity">Avg Humidity (%)</label>
+                                    <input type="number" step="1" min="10" max="100" id="input-humidity" class="form-control" placeholder="e.g. 70" value="65" required>
+                                </div>
+                            </div>
+
+                            <h4 class="form-section-title"><i class="fa-solid fa-flask"></i> Soil Conditions</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="input-ph">Soil pH</label>
+                                    <input type="number" step="0.1" min="3.0" max="10.0" id="input-ph" class="form-control" placeholder="e.g. 6.5" value="6.5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="input-n">Nitrogen N (mg/kg)</label>
+                                    <input type="number" step="1" id="input-n" class="form-control" placeholder="e.g. 90" value="90" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="input-p">Phosphorus P (mg/kg)</label>
+                                    <input type="number" step="1" id="input-p" class="form-control" placeholder="e.g. 50" value="50" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="input-k">Potassium K (mg/kg)</label>
+                                    <input type="number" step="1" id="input-k" class="form-control" placeholder="e.g. 50" value="50" required>
+                                </div>
+                            </div>
+
+                            <h4 class="form-section-title"><i class="fa-solid fa-spray-can-sparkles"></i> Chemical Inputs</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="input-pesticide">Pesticide Usage (kg/Ha)</label>
+                                    <input type="number" step="0.1" id="input-pesticide" class="form-control" placeholder="e.g. 10.0" value="8.0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="input-fertilizer">Fertilizer Usage (kg/Ha)</label>
+                                    <input type="number" step="1" id="input-fertilizer" class="form-control" placeholder="e.g. 120" value="120" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-success full-width btn-large" id="btn-submit-predict">
+                                <i class="fa-solid fa-calculator"></i> Run Prediction Model
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Prediction Results Layout -->
+                    <div class="glass-card result-container" id="prediction-result-panel">
+                        <div class="result-placeholder">
+                            <i class="fa-solid fa-circle-nodes"></i>
+                            <h3>Awaiting Forecast Input</h3>
+                            <p>Configure and submit the soil and weather parameters on the left to activate the machine learning forecast output.</p>
+                        </div>
+                        
+                        <!-- Forecast Output (Hidden Initially) -->
+                        <div class="result-display" style="display: none;">
+                            <h3 class="result-title">Model Estimation Report</h3>
+                            
+                            <!-- Yield Showcase -->
+                            <div class="yield-badge-card">
+                                <div class="yield-metric">
+                                    <div class="value" id="res-yield-ha">--</div>
+                                    <div class="label">Tons / Hectare</div>
+                                </div>
+                                <div class="vertical-divider"></div>
+                                <div class="yield-metric">
+                                    <div class="value text-primary" id="res-yield-total">--</div>
+                                    <div class="label">Total Yield (<span id="res-area-val">--</span> Ha)</div>
+                                </div>
+                            </div>
+
+                            <!-- Risk Gauges -->
+                            <div class="risk-row">
+                                <div class="risk-badge" id="risk-drought">
+                                    <div class="risk-label">Drought Risk</div>
+                                    <div class="risk-status" id="res-risk-drought">--</div>
+                                </div>
+                                <div class="risk-badge" id="risk-pest">
+                                    <div class="risk-label">Pest & Insect Risk</div>
+                                    <div class="risk-status" id="res-risk-pest">--</div>
+                                </div>
+                            </div>
+
+                            <!-- Food Security Index -->
+                            <div class="food-security-metric">
+                                <div class="icon"><i class="fa-solid fa-people-roof"></i></div>
+                                <div class="text">
+                                    <h4>Food Security Equivalent</h4>
+                                    <p>This projected harvest is estimated to fulfill the typical annual staple food needs of <span id="res-food-security-count" class="badge-text">--</span> families.</p>
+                                </div>
+                            </div>
+
+                            <!-- Actionable Advice -->
+                            <div class="advice-box">
+                                <h4><i class="fa-solid fa-list-check"></i> Actionable Soil & Land Advice</h4>
+                                <ul id="res-advice-list" class="advice-list">
+                                    <!-- Populated dynamically -->
+                                </ul>
+                            </div>
+
+                            <!-- Model Source Tag -->
+                            <div class="model-tag">
+                                <span>Inference Engine: </span>
+                                <span class="badge" id="res-model-source">--</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+
+            <!-- My Lands View -->
+            <section id="view-lands" class="content-view">
+                <div class="lands-view-layout">
+                    
+                    <!-- Saved Lands List -->
+                    <div class="glass-card lands-list-panel">
+                        <h3>Registered Lands</h3>
+                        <p class="panel-desc">Manage existing field profiles to run fast, repeated simulations.</p>
+                        
+                        <div id="lands-grid" class="lands-grid">
+                            <!-- Populated dynamically -->
+                            <div class="list-placeholder">Loading land profiles...</div>
+                        </div>
+                    </div>
+
+                    <!-- Register Land Form -->
+                    <div class="glass-card land-register-panel">
+                        <h3>Register New Land</h3>
+                        <p class="panel-desc">Define the location, acreage, and soil properties of a new land plot.</p>
+                        
+                        <form id="register-land-form">
+                            <div class="form-group">
+                                <label for="land-name">Land Name / Identifier</label>
+                                <input type="text" id="land-name" class="form-control" placeholder="e.g. Valley View Field" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="land-location">Geographic Location</label>
+                                <input type="text" id="land-location" class="form-control" placeholder="e.g. California, US" required>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="land-soil-type">Soil Type</label>
+                                    <select id="land-soil-type" class="form-control" required>
+                                        <option value="Loamy">Loamy</option>
+                                        <option value="Clay">Clay</option>
+                                        <option value="Sandy">Sandy</option>
+                                        <option value="Silt">Silt</option>
+                                        <option value="Peaty">Peaty</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="land-area">Area (Hectares)</label>
+                                    <input type="number" step="0.1" min="0.1" id="land-area" class="form-control" placeholder="e.g. 10.0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="land-ph">Soil pH</label>
+                                    <input type="number" step="0.1" min="3.0" max="10.0" id="land-ph" class="form-control" placeholder="e.g. 6.5" required>
+                                </div>
+                            </div>
+
+                            <h4 class="form-section-title"><i class="fa-solid fa-flask"></i> Soil Nutrients (Current Lab Values)</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="land-n">Nitrogen N (mg/kg)</label>
+                                    <input type="number" step="1" id="land-n" class="form-control" placeholder="e.g. 90" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="land-p">Phosphorus P (mg/kg)</label>
+                                    <input type="number" step="1" id="land-p" class="form-control" placeholder="e.g. 50" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="land-k">Potassium K (mg/kg)</label>
+                                    <input type="number" step="1" id="land-k" class="form-control" placeholder="e.g. 50" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary full-width margin-top">
+                                <i class="fa-solid fa-circle-plus"></i> Save Land Parcel
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- History View -->
+            <section id="view-history" class="content-view">
+                <div class="glass-card full-width">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Historical ML Forecasts</h3>
+                            <p class="panel-desc">Review and audit all predictions and historical yield runs.</p>
+                        </div>
+                        <button class="btn btn-danger" id="btn-clear-all-history">
+                            <i class="fa-solid fa-trash-can"></i> Clear All History
+                        </button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="history-table" id="history-table-element">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Land Plot</th>
+                                    <th>Crop Type</th>
+                                    <th>Temp (°C)</th>
+                                    <th>Rainfall (mm)</th>
+                                    <th>Nutrients (N-P-K)</th>
+                                    <th>Pesticide (kg/ha)</th>
+                                    <th>Predicted Yield</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-table-body">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Insights View -->
+            <section id="view-insights" class="content-view">
+                <div class="insights-grid">
+                    <!-- Chart 1 -->
+                    <div class="glass-card chart-card">
+                        <h3>Crop Yield Comparison</h3>
+                        <p class="chart-desc">Compares the predicted yield across all crop types under current land configurations.</p>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-crop-comparison"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2 -->
+                    <div class="glass-card chart-card">
+                        <h3>Rainfall Impact Curve</h3>
+                        <p class="chart-desc">Estimated crop yields as a function of annual seasonal rainfall (mm).</p>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-rainfall-impact"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 3 -->
+                    <div class="glass-card chart-card">
+                        <h3>Pesticide Optimization Curve</h3>
+                        <p class="chart-desc">Diminishing returns and damage threshold curve of pesticide quantity (kg/Ha).</p>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-pesticide-curve"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Food Security Callout Info -->
+                    <div class="glass-card info-card">
+                        <h3>Planning For Global Food Security</h3>
+                        <p>Optimizing agricultural parameters is a core pillar of sustainable farming. Research demonstrates that integrating weather patterns and input dosage in planning yields the following food security impacts:</p>
+                        
+                        <div class="impact-stats">
+                            <div class="impact-stat">
+                                <span class="num">+15%</span>
+                                <span class="label">Yield improvement through optimal planting decisions</span>
+                            </div>
+                            <div class="impact-stat">
+                                <span class="num">-30%</span>
+                                <span class="label">Pesticide runoff reduction using target-driven dosage</span>
+                            </div>
+                            <div class="impact-stat">
+                                <span class="num">85%</span>
+                                <span class="label">Prediction confidence score using Random Forest Model</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>

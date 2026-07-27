@@ -1,0 +1,14 @@
+{
+  "name": "crop-yield-predictor",
+  "version": "1.0.0",
+  "description": "Forecasting Agricultural Yields through Machine Learning with Integration of Weather and Pesticide Information of a particular land that helps in Food Security.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5"
+  }
+}
